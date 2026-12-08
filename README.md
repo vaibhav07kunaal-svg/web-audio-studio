@@ -2,7 +2,7 @@
 
 An interactive multi-page web app that **synthesises music entirely in the browser** using the native Web Audio API. No audio files, frameworks or build step.
 
-**Live demo:** `https://<your-username>.github.io/web-audio-studio/`
+**Live demo:** https://vaibhav07kunaal-svg.github.io/web-audio-studio/
 
 ## Pages
 | Page | What it does |
