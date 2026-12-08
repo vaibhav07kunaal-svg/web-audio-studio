@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synth · Web Audio Studio</title>
+<meta name="description" content="Play a synthesiser in your browser with mouse, touch or keyboard.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%238b5cf6'/%3E%3Cpath d='M18 32h6l4-12 8 24 4-12h6' stroke='%2322d3ee' stroke-width='4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="synth">
+<div class="blob b1"></div><div class="blob b2"></div>
+<main class="container">
+  <div class="page-head">
+    <h1>Synth</h1>
+    <p>Click or tap the keys, drag across them for a glissando, or use your computer keyboard.</p>
+  </div>
+
+  <div class="panel scope-wrap">
+    <canvas id="scope" aria-label="Live oscilloscope"></canvas>
+    <div class="note-display" id="noteDisplay">&nbsp;</div>
+  </div>
+
+  <div class="panel">
+    <div class="controls">
+      <div class="ctrl"><span class="lbl">Waveform</span><div class="chip-row" id="waves"></div></div>
+      <div class="ctrl"><label for="attack">Attack <output id="attackOut"></output></label><input id="attack" type="range" min="0.005" max="1" step="0.005" value="0.02"></div>
+      <div class="ctrl"><label for="release">Release <output id="releaseOut"></output></label><input id="release" type="range" min="0.05" max="2" step="0.05" value="0.4"></div>
+      <div class="ctrl"><label for="volume">Volume <output id="volumeOut"></output></label><input id="volume" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+      <div class="ctrl"><span class="lbl">Octave <output id="octOut">C3 – C5</output></span><div class="stepper"><button id="octDown" type="button" aria-label="Octave down">&minus;</button><button id="octUp" type="button" aria-label="Octave up">+</button></div></div>
+      <div class="ctrl"><span class="lbl">Demo</span><button class="btn" id="demoBtn" type="button">Play melody</button></div>
+    </div>
+  </div>
+
+  <div class="panel"><div class="keyboard" id="keyboard"></div>
+    <p class="help">Keys: <kbd>A</kbd> <kbd>W</kbd> <kbd>S</kbd> <kbd>E</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>T</kbd> <kbd>G</kbd> <kbd>Y</kbd> <kbd>H</kbd> <kbd>U</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>O</kbd> <kbd>L</kbd> <kbd>P</kbd> <kbd>;</kbd> &nbsp;·&nbsp; <kbd>Z</kbd>/<kbd>X</kbd> change octave</p>
+  </div>
+</main>
+<script src="audio.js"></script>
+<script src="app.js"></script>
+<script src="synth.js"></script>
+</body>
+</html>
